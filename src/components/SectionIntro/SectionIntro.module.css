@@ -1,0 +1,14 @@
+.intro {
+  max-width: 62ch;
+  margin-bottom: var(--space-6);
+}
+
+.heading {
+  margin-bottom: var(--space-3);
+}
+
+.body {
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--slate);
+}

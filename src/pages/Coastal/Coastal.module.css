@@ -1,0 +1,7 @@
+.darkBody {
+  max-width: 62ch;
+  margin-bottom: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 1.75;
+  color: var(--mist);
+}

@@ -1,0 +1,77 @@
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding-bottom: var(--space-6);
+}
+
+/* Connecting rule between markers; stops at the last stage. */
+.stage::before {
+  content: '';
+  position: absolute;
+  left: 1.1875rem;
+  top: 2.5rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--mist);
+}
+
+.stage:last-child {
+  padding-bottom: 0;
+}
+
+.stage:last-child::before {
+  display: none;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border: 1px solid var(--sage);
+  border-radius: 50%;
+  background: var(--white);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--sage-deep);
+  flex-shrink: 0;
+}
+
+.body {
+  min-width: 0;
+  padding-top: var(--space-1);
+}
+
+.title {
+  margin-bottom: var(--space-2);
+}
+
+.text {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--slate);
+  max-width: 62ch;
+}
+
+/* Two columns of stages on wide screens — eleven rows is a long scroll. */
+@media (min-width: 62em) {
+  .timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-7);
+  }
+
+  .stage::before {
+    display: none;
+  }
+}

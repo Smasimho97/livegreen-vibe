@@ -1,0 +1,25 @@
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0 var(--space-5);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  margin: 0;
+  border-bottom: var(--border);
+}
+
+.link {
+  display: block;
+  padding: var(--space-3) 0;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  color: var(--steel);
+}
+
+.link:hover {
+  color: var(--sage-deep);
+}

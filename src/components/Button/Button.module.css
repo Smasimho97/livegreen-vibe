@@ -1,0 +1,84 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  /* 48px min target — thumb-sized on mobile. */
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-align: center;
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.primary {
+  background: var(--sage-deep);
+  border-color: var(--sage-deep);
+  color: var(--white);
+}
+
+.primary:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--slate);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+
+.outline {
+  background: transparent;
+  border-color: var(--mist);
+  color: var(--ink);
+}
+
+.outline:hover {
+  border-color: var(--sage-deep);
+  color: var(--sage-deep);
+}
+
+.light {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+}
+
+.light:hover {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: var(--ink);
+}
+
+.small {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+}
+
+/* Full-width buttons below 480px so they don't sit as lonely small pills. */
+@media (max-width: 30em) {
+  .btn {
+    width: 100%;
+  }
+  .small {
+    width: auto;
+  }
+}

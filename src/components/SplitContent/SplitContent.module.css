@@ -1,0 +1,21 @@
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+@media (min-width: 48em) {
+  .split {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-7);
+  }
+
+  .reverse > *:first-child {
+    order: 2;
+  }
+}

@@ -1,0 +1,66 @@
+.intro {
+  background: linear-gradient(180deg, var(--paper) 0%, var(--white) 100%);
+  border-bottom: var(--border);
+}
+
+.lead {
+  max-width: 56ch;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--slate);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.copy p {
+  max-width: 52ch;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--slate);
+}
+
+.direct {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.email {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 0.9rem + 1.6vw, 1.75rem);
+  font-weight: 600;
+  color: var(--white);
+  /* An email address is one long unbreakable token on a 320px screen. */
+  overflow-wrap: anywhere;
+}
+
+.cities {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--slate-light);
+}
+
+@media (min-width: 56.25em) {
+  .layout {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--space-7);
+  }
+
+  .direct {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-6);
+  }
+}

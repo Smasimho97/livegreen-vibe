@@ -1,0 +1,31 @@
+.section {
+  padding-block: var(--section-y);
+}
+
+.soft {
+  background: var(--paper);
+}
+
+.accent {
+  background: var(--sage-wash);
+}
+
+.dark {
+  background: var(--ink);
+  color: var(--mist);
+}
+
+/* Invert typography inside dark bands without each child opting in. */
+.dark :global(h1),
+.dark :global(h2),
+.dark :global(h3) {
+  color: var(--white);
+}
+
+.dark :global(h4) {
+  color: var(--sage);
+}
+
+.dark :global(a) {
+  color: var(--sage);
+}

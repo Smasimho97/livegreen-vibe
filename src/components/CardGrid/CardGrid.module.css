@@ -1,0 +1,12 @@
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  /* min() keeps the track from exceeding the viewport on narrow phones. */
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--card-min), 100%), 1fr));
+}
+
+@media (min-width: 48em) {
+  .grid {
+    gap: var(--space-5);
+  }
+}

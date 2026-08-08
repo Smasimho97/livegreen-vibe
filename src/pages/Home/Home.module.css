@@ -1,0 +1,103 @@
+.statement {
+  font-size: var(--text-lead);
+  line-height: 1.7;
+  color: var(--mist);
+}
+
+/* ---- Two audience paths -------------------------------------------------- */
+.paths {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.pathCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  border-left: 3px solid var(--sage);
+}
+
+.pathCard p {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--slate);
+}
+
+.pathLink {
+  margin-top: auto;
+  padding-block: var(--space-4) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.pathLink:hover {
+  text-decoration: underline;
+}
+
+/* ---- Framework preview --------------------------------------------------- */
+.frameworkPreview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.frameworkList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border);
+}
+
+.frameworkList li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+  margin: 0;
+  padding-block: var(--space-3);
+  border-bottom: var(--border);
+  font-size: var(--text-sm);
+}
+
+.frameworkList b {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--sage-deep);
+}
+
+.darkBody {
+  color: var(--mist);
+}
+
+.galleryNote {
+  max-width: 78ch;
+  margin-top: var(--space-5);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--slate-light);
+}
+
+@media (min-width: 42em) {
+  .paths {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .pathCard {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 56.25em) {
+  .frameworkPreview {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+}

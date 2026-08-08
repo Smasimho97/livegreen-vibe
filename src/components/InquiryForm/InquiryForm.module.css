@@ -1,0 +1,92 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.required {
+  margin-left: 0.25em;
+  color: var(--red);
+}
+
+.control {
+  width: 100%;
+  /* 16px minimum, otherwise iOS Safari zooms the viewport on focus. */
+  font-size: 16px;
+  padding: var(--space-3);
+  background: var(--paper);
+  border: 1px solid var(--mist);
+  border-radius: var(--radius);
+  color: var(--ink);
+  transition: border-color var(--duration) var(--ease), background var(--duration) var(--ease);
+}
+
+.control:focus {
+  background: var(--white);
+  border-color: var(--sage-deep);
+}
+
+/* `:user-invalid` only matches after the person has interacted with the field,
+   so untouched required inputs don't render as errors on first paint. */
+.control:user-invalid {
+  border-color: var(--amber);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+  line-height: 1.6;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.status {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--sage-deep);
+  min-height: 1.5rem;
+}
+
+/* Two columns for short fields once there's room; textareas stay full width. */
+@media (min-width: 34em) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4) var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .wide,
+  .footer {
+    grid-column: 1 / -1;
+  }
+
+  .footer {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}

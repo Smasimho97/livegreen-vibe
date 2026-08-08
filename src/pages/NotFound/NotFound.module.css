@@ -1,0 +1,12 @@
+.lead {
+  max-width: 52ch;
+  font-size: var(--text-lead);
+  color: var(--slate);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}

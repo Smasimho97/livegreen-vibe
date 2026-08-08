@@ -1,0 +1,9 @@
+.fine {
+  max-width: 78ch;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: var(--border);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--slate-light);
+}

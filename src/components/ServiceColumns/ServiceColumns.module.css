@@ -1,0 +1,29 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.col {
+  min-width: 0;
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--ink);
+}
+
+.title {
+  margin-bottom: var(--space-4);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding: var(--space-2) 0;
+  border-bottom: var(--border);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--slate);
+}

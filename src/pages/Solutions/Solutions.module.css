@@ -1,0 +1,57 @@
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.block {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: center;
+  padding-bottom: var(--space-7);
+  border-bottom: var(--border);
+}
+
+.block:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.body {
+  max-width: 58ch;
+  color: var(--slate);
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.list li {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--slate);
+}
+
+.media,
+.mediaAlt {
+  min-width: 0;
+}
+
+@media (min-width: 48em) {
+  .block {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-7);
+  }
+
+  /* Alternating sides: on odd blocks the image leads. Copy stays first in the
+     DOM either way, so reading and tab order don't change. */
+  .mediaAlt {
+    order: -1;
+  }
+}

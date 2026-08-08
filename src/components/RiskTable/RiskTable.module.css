@@ -1,0 +1,57 @@
+.wrap {
+  border-top: 2px solid var(--ink);
+}
+
+/* The column header only makes sense once the rows are side by side. */
+.head {
+  display: none;
+}
+
+.list {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-bottom: var(--border);
+}
+
+.concern {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.response {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--slate);
+}
+
+@media (min-width: 48em) {
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-5);
+    padding-block: var(--space-3);
+    border-bottom: var(--border);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--slate-light);
+  }
+
+  .row {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+}

@@ -1,0 +1,207 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: var(--border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--container);
+  min-height: var(--header-h);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---- Desktop navigation -------------------------------------------------
+   Hidden until there's room for eight links. Below that the drawer takes over. */
+.desktopNav {
+  display: none;
+}
+
+.navLink {
+  position: relative;
+  padding: var(--space-2) 0;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  color: var(--slate);
+  white-space: nowrap;
+  transition: color var(--duration) var(--ease);
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--sage-deep);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration) var(--ease);
+}
+
+.navLink:hover {
+  color: var(--ink);
+}
+
+.navLink.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.navLink.active::after,
+.navLink:hover::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* The header CTA duplicates a drawer link on small screens — hide it there. */
+.cta {
+  display: none;
+}
+
+/* ---- Hamburger ---------------------------------------------------------- */
+.menuButton {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  background: none;
+  border: none;
+}
+
+.bar {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--ink);
+  border-radius: 1px;
+  transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease);
+}
+
+.barTop {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.barMid {
+  opacity: 0;
+}
+
+.barBottom {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---- Drawer ------------------------------------------------------------- */
+.backdrop {
+  position: fixed;
+  inset: var(--header-h) 0 0;
+  background: rgba(16, 24, 32, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration) var(--ease);
+}
+
+.backdropOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  z-index: 110;
+  width: min(340px, 86vw);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: var(--white);
+  border-left: var(--border);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Closed state. `translateX` alone would leave the panel sitting off the
+     right edge and extend the document's scroll width, so the closed drawer is
+     also collapsed to zero width and clipped. */
+  transform: translateX(100%);
+  visibility: hidden;
+  max-width: 0;
+  overflow: hidden;
+  border-left-width: 0;
+  transition: transform var(--duration) var(--ease), visibility var(--duration),
+    max-width 0s linear var(--duration);
+}
+
+.drawerOpen {
+  transform: translateX(0);
+  visibility: visible;
+  max-width: min(340px, 86vw);
+  border-left-width: 1px;
+  overflow-y: auto;
+  transition: transform var(--duration) var(--ease), visibility var(--duration),
+    max-width 0s linear 0s;
+}
+
+.drawerInner {
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 86vw);
+  padding: var(--space-5) var(--gutter) calc(var(--space-7) + env(safe-area-inset-bottom));
+}
+
+.drawerLink {
+  padding: var(--space-3) 0;
+  border-bottom: var(--border);
+  font-size: 1.0625rem;
+  text-decoration: none;
+  color: var(--steel);
+}
+
+.drawerLink.active {
+  color: var(--sage-deep);
+  font-weight: 600;
+}
+
+.drawerDivider {
+  height: var(--space-5);
+}
+
+/* ---- Breakpoints --------------------------------------------------------
+   900px is where eight nav labels stop fitting beside the brand and CTA. */
+@media (min-width: 30em) {
+  .cta {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 56.25em) {
+  .desktopNav {
+    display: flex;
+    align-items: center;
+    gap: clamp(var(--space-3), 1.4vw, var(--space-5));
+    min-width: 0;
+  }
+
+  .menuButton,
+  .backdrop,
+  .drawer {
+    display: none;
+  }
+}
