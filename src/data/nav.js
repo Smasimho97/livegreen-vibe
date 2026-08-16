@@ -16,28 +16,33 @@ export const routes = {
   sitemap: '/sitemap',
 };
 
-// Primary bar. Order matches the original desktop nav.
+// Primary bar. Order matches the original desktop nav. Labels carry both
+// languages so Header/Footer/SiteMap can pick `label[lang]` without a
+// separate translation lookup.
 export const primaryNav = [
-  { to: routes.home, label: 'Home' },
-  { to: routes.developers, label: 'Developers' },
-  { to: routes.manufacturers, label: 'Manufacturers' },
-  { to: routes.solutions, label: 'Solutions' },
-  { to: routes.framework, label: 'How We Work' },
-  { to: routes.quality, label: 'Quality' },
-  { to: routes.sustainability, label: 'Sustainability' },
-  { to: routes.about, label: 'About' },
+  { to: routes.home, label: { en: 'Home', zh: '首页' } },
+  { to: routes.developers, label: { en: 'Developers', zh: '开发商' } },
+  { to: routes.manufacturers, label: { en: 'Manufacturers', zh: '制造伙伴' } },
+  { to: routes.solutions, label: { en: 'Solutions', zh: '解决方案' } },
+  { to: routes.framework, label: { en: 'How We Work', zh: '合作方式' } },
+  { to: routes.quality, label: { en: 'Quality', zh: '质量与合规' } },
+  { to: routes.sustainability, label: { en: 'Sustainability', zh: '可持续发展' } },
+  { to: routes.about, label: { en: 'About', zh: '关于我们' } },
 ];
 
 // Links that only appeared in the mobile drawer.
 export const mobileExtras = [
-  { to: routes.coastal, label: 'Coastal & Resilient Housing' },
-  { to: routes.technologies, label: 'Technologies' },
-  { to: routes.contact, label: 'Start a Project' },
+  { to: routes.coastal, label: { en: 'Coastal & Resilient Housing', zh: '滨海与韧性住宅' } },
+  { to: routes.technologies, label: { en: 'Technologies', zh: '建筑技术' } },
+  { to: routes.contact, label: { en: 'Start a Project', zh: '启动项目' } },
 ];
 
 export const CONTACT_EMAIL = 'info@livegreeninternational.com';
 
-export const CITY_LIST = ['Taipei', 'Foochow', 'Shanghai', 'Boston', 'Los Angeles', 'Vancouver'];
+export const CITY_LIST = {
+  en: ['Taipei', 'Foochow', 'Shanghai', 'Boston', 'Los Angeles', 'Vancouver'],
+  zh: ['台北', '福州', '上海', '波士顿', '洛杉矶', '温哥华'],
+};
 
 // Old .html URLs → new paths, so anything already indexed keeps working.
 export const legacyRedirects = [

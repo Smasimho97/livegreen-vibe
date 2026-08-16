@@ -1,14 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { primaryNav, mobileExtras, routes } from '../../data/nav';
+import { useLanguage } from '../../i18n/LanguageContext';
 import Brand from '../Brand/Brand';
 import Button from '../Button/Button';
 import styles from './Header.module.css';
+
+const START_PROJECT = { en: 'Start a Project', zh: '启动项目' };
+const OPEN_MENU = { en: 'Open menu', zh: '打开菜单' };
+const CLOSE_MENU = { en: 'Close menu', zh: '关闭菜单' };
+const PRIMARY_NAV_LABEL = { en: 'Primary', zh: '主导航' };
+const MOBILE_NAV_LABEL = { en: 'Mobile', zh: '移动端导航' };
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const panelRef = useRef(null);
+  const { lang, toggleLang } = useLanguage();
 
   // Close on navigation.
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -42,7 +50,7 @@ export default function Header() {
       <div className={styles.inner}>
         <Brand />
 
-        <nav className={styles.desktopNav} aria-label="Primary">
+        <nav className={styles.desktopNav} aria-label={PRIMARY_NAV_LABEL[lang]}>
           {primaryNav.map((item) => (
             <NavLink
               key={item.to}
@@ -50,20 +58,31 @@ export default function Header() {
               end={item.to === routes.home}
               className={linkClass}
             >
-              {item.label}
+              {item.label[lang]}
             </NavLink>
           ))}
         </nav>
 
         <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.langToggle}
+            onClick={toggleLang}
+            aria-label="Switch language / 切换语言"
+          >
+            <span className={lang === 'en' ? styles.langActive : undefined}>EN</span>
+            <span aria-hidden="true">/</span>
+            <span className={lang === 'zh' ? styles.langActive : undefined}>中文</span>
+          </button>
+
           <Button to={routes.contact} variant="outline" small className={styles.cta}>
-            Start a Project
+            {START_PROJECT[lang]}
           </Button>
 
           <button
             type="button"
             className={styles.menuButton}
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? CLOSE_MENU[lang] : OPEN_MENU[lang]}
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen((v) => !v)}
@@ -87,7 +106,7 @@ export default function Header() {
         id="site-menu"
         ref={panelRef}
         className={`${styles.drawer} ${open ? styles.drawerOpen : ''}`}
-        aria-label="Mobile"
+        aria-label={MOBILE_NAV_LABEL[lang]}
         {...(open ? {} : { inert: '' })}
       >
         <div className={styles.drawerInner}>
@@ -98,7 +117,7 @@ export default function Header() {
               end={item.to === routes.home}
               className={drawerLinkClass}
             >
-              {item.label}
+              {item.label[lang]}
             </NavLink>
           ))}
 
@@ -106,7 +125,7 @@ export default function Header() {
 
           {mobileExtras.map((item) => (
             <NavLink key={item.to} to={item.to} className={drawerLinkClass}>
-              {item.label}
+              {item.label[lang]}
             </NavLink>
           ))}
         </div>

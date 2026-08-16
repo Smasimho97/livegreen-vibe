@@ -4,34 +4,25 @@ import Section from '../../components/Section/Section';
 import Container from '../../components/Container/Container';
 import Eyebrow from '../../components/Eyebrow/Eyebrow';
 import { routes } from '../../data/nav';
+import { useContent } from '../../i18n/useContent';
 import styles from './SiteMap.module.css';
 
-const links = [
-  { to: routes.home, label: 'Home' },
-  { to: routes.developers, label: 'Developers' },
-  { to: routes.manufacturers, label: 'Manufacturers' },
-  { to: routes.solutions, label: 'Solutions' },
-  { to: routes.framework, label: 'How We Work' },
-  { to: routes.quality, label: 'Quality' },
-  { to: routes.sustainability, label: 'Sustainability' },
-  { to: routes.about, label: 'About' },
-  { to: routes.technologies, label: 'Building Technologies' },
-  { to: routes.coastal, label: 'Coastal & Resilient Housing' },
-  { to: routes.contact, label: 'Start a Project' },
-];
-
 export default function SiteMap() {
+  const { siteMapCopy: c } = useContent();
+
   return (
     <>
-      <Meta title="Site Map" description="Every page on livegreeninternational.com." />
+      <Meta title={c.metaTitle} description={c.metaDescription} />
       <Section>
         <Container>
-          <Eyebrow>Site map</Eyebrow>
+          <Eyebrow>{c.eyebrow}</Eyebrow>
           <h1>LiveGreen International</h1>
           <ul className={styles.links}>
-            {links.map((link) => (
+            {c.links.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className={styles.link}>{link.label}</Link>
+                <Link to={routes[link.to]} className={styles.link}>
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>

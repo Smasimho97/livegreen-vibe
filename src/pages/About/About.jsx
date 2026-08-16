@@ -8,25 +8,26 @@ import SectionIntro from '../../components/SectionIntro/SectionIntro';
 import CardGrid from '../../components/CardGrid/CardGrid';
 import FeatureCard from '../../components/FeatureCard/FeatureCard';
 import { routes, CITY_LIST } from '../../data/nav';
-import { aboutStory, operatingPrinciples } from '../../data/content';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { useContent } from '../../i18n/useContent';
 import styles from './About.module.css';
 
 export default function About() {
+  const { lang } = useLanguage();
+  const { aboutCopy: c, aboutStory, operatingPrinciples } = useContent();
+
   return (
     <>
-      <Meta
-        title="About LiveGreen International"
-        description="International supply-chain management, development experience in China and North America, and accountable building delivery."
-      />
+      <Meta title={c.meta.title} description={c.meta.description} />
 
       <Hero
-        eyebrow="About LiveGreen International"
-        heading="Built from both manufacturing reality and development responsibility."
-        lead="LiveGreen International brings together international supply-chain management, development experience in China and North America, and a commitment to more efficient, resilient and accountable building delivery."
+        eyebrow={c.hero.eyebrow}
+        heading={c.hero.heading}
+        lead={c.hero.lead}
         image="/assets/images/port-logistics.jpg"
-        alt="International modular supply chain operations"
-        caption="Illustrative international logistics scene"
-        actions={<Button to={routes.contact}>Work with LiveGreen</Button>}
+        alt={c.hero.alt}
+        caption={c.hero.caption}
+        actions={<Button to={routes.contact}>{c.hero.cta}</Button>}
       />
 
       <Section>
@@ -45,33 +46,22 @@ export default function About() {
 
       <Section tone="soft">
         <Container>
-          <SectionIntro
-            eyebrow="Our role"
-            heading="Reduce project risk without forcing one product or one factory."
-          />
+          <SectionIntro eyebrow={c.role.eyebrow} heading={c.role.heading} />
           <div className={styles.manifesto}>
-            <blockquote className={styles.quote}>
-              We approach industrialized construction from both sides of the table: the manufacturer’s
-              production reality and the developer’s project risk.
-            </blockquote>
-            <p className={styles.chapterBody}>
-              That perspective shapes every engagement. We can serve as a pure consultant protecting the
-              client’s international cooperation, coordinate a defined workstream, or organize a broader
-              delivery framework through qualified partners.
-            </p>
+            <blockquote className={styles.quote}>{c.role.quote}</blockquote>
+            <p className={styles.chapterBody}>{c.role.body}</p>
           </div>
         </Container>
       </Section>
 
       <Section>
         <Container>
-          <SectionIntro
-            eyebrow="Our operating principles"
-            heading="What clients and partners should expect from LiveGreen."
-          />
+          <SectionIntro eyebrow={c.principles.eyebrow} heading={c.principles.heading} />
           <CardGrid>
             {operatingPrinciples.map((item) => (
-              <FeatureCard key={item.title} title={item.title}>{item.body}</FeatureCard>
+              <FeatureCard key={item.title} title={item.title}>
+                {item.body}
+              </FeatureCard>
             ))}
           </CardGrid>
         </Container>
@@ -79,12 +69,9 @@ export default function About() {
 
       <Section tone="soft">
         <Container>
-          <SectionIntro
-            eyebrow="Global presence"
-            heading="A distributed perspective for cross-border projects."
-          />
+          <SectionIntro eyebrow={c.presence.eyebrow} heading={c.presence.heading} />
           <ul className={styles.cities}>
-            {CITY_LIST.map((city) => (
+            {CITY_LIST[lang].map((city) => (
               <li key={city}>{city}</li>
             ))}
           </ul>

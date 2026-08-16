@@ -74,6 +74,30 @@
   display: none;
 }
 
+.langToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.6em;
+  background: none;
+  border: var(--border);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  color: var(--steel);
+  cursor: pointer;
+  transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.langToggle:hover {
+  color: var(--ink);
+  border-color: var(--sage-deep);
+}
+
+.langActive {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* ---- Hamburger ---------------------------------------------------------- */
 .menuButton {
   display: flex;

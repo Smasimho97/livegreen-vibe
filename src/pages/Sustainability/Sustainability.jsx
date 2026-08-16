@@ -11,39 +11,38 @@ import CheckList from '../../components/CheckList/CheckList';
 import ContainedImage from '../../components/ContainedImage/ContainedImage';
 import MediaCard from '../../components/MediaCard/MediaCard';
 import { routes } from '../../data/nav';
-import {
-  sustainabilityPrinciples,
-  intelligenceOptions,
-  offGridReferences,
-} from '../../data/content';
+import { useContent } from '../../i18n/useContent';
 
 export default function Sustainability() {
+  const {
+    sustainabilityCopy: c,
+    sustainabilityPrinciples,
+    intelligenceOptions,
+    offGridReferences,
+  } = useContent();
+
   return (
     <>
-      <Meta
-        title="Sustainability & Smart Buildings"
-        description="Resource-efficient envelopes, renewable energy, off-grid systems, intelligent controls and ecological performance monitoring."
-      />
+      <Meta title={c.meta.title} description={c.meta.description} />
 
       <Hero
-        eyebrow="Sustainability, resilience & building intelligence"
-        heading="Performance that continues after handover."
-        lead="LiveGreen can integrate resource-efficient envelopes, renewable energy, off-grid systems, intelligent controls and ecological performance monitoring according to project goals and local conditions."
+        eyebrow={c.hero.eyebrow}
+        heading={c.hero.heading}
+        lead={c.hero.lead}
         image="/assets/images/eco-smart.jpg"
-        alt="Sustainable building with solar panels and monitoring equipment"
-        caption="Illustrative sustainability and monitoring scene"
-        actions={<Button to={`${routes.contact}#project-fit`}>Define your performance goals</Button>}
+        alt={c.hero.alt}
+        caption={c.hero.caption}
+        actions={<Button to={`${routes.contact}#project-fit`}>{c.hero.cta}</Button>}
       />
 
       <Section>
         <Container>
-          <SectionIntro
-            eyebrow="Sustainable construction principles"
-            heading="Sustainability is not a decorative label. It is a measurable project strategy."
-          />
+          <SectionIntro eyebrow={c.principles.eyebrow} heading={c.principles.heading} />
           <CardGrid>
             {sustainabilityPrinciples.map((item) => (
-              <FeatureCard key={item.title} title={item.title}>{item.body}</FeatureCard>
+              <FeatureCard key={item.title} title={item.title}>
+                {item.body}
+              </FeatureCard>
             ))}
           </CardGrid>
         </Container>
@@ -53,17 +52,13 @@ export default function Sustainability() {
         <Container>
           <SplitContent>
             <div>
-              <SectionIntro
-                eyebrow="Intelligent building options"
-                heading="Add the level of intelligence that creates real operating value."
-                light
-              />
+              <SectionIntro eyebrow={c.intelligent.eyebrow} heading={c.intelligent.heading} light />
               <CheckList items={intelligenceOptions} light />
             </div>
             <ContainedImage
               src="/assets/images/sustainable-community.jpg"
-              alt="Sustainable low-rise community with integrated landscape"
-              caption="Illustrative sustainable community and landscape integration"
+              alt={c.intelligent.alt}
+              caption={c.intelligent.caption}
             />
           </SplitContent>
         </Container>
@@ -71,15 +66,8 @@ export default function Sustainability() {
 
       <Section>
         <Container>
-          <SectionIntro
-            eyebrow="Off-grid and resilient applications"
-            heading="Designed for places where infrastructure cannot be assumed."
-          >
-            <p>
-              Remote communities, islands, resorts, disaster recovery and severe-climate projects may
-              require a coordinated balance of energy, water, waste, communications, maintenance and
-              emergency operation.
-            </p>
+          <SectionIntro eyebrow={c.offGrid.eyebrow} heading={c.offGrid.heading}>
+            <p>{c.offGrid.body}</p>
           </SectionIntro>
           <CardGrid min="22rem">
             {offGridReferences.map((item) => (

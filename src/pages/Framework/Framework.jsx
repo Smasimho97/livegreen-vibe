@@ -9,34 +9,28 @@ import SplitContent from '../../components/SplitContent/SplitContent';
 import ScopeGrid from '../../components/ScopeGrid/ScopeGrid';
 import ContainedImage from '../../components/ContainedImage/ContainedImage';
 import { routes } from '../../data/nav';
-import { frameworkStages, engagementModels } from '../../data/content';
+import { useContent } from '../../i18n/useContent';
 
 export default function Framework() {
+  const { frameworkCopy: c, frameworkStages, engagementModels } = useContent();
+
   return (
     <>
-      <Meta
-        title="LiveGreen 360™"
-        description="A governance framework connecting project definition, local professional requirements, manufacturing, quality control, logistics, installation and performance."
-      />
+      <Meta title={c.meta.title} description={c.meta.description} />
 
       <Hero
-        eyebrow="LiveGreen 360™ project delivery framework"
-        heading="From vision to occupancy—delivering confidence across borders."
-        lead="LiveGreen 360™ is a practical governance framework that connects project definition, local professional requirements, manufacturing reality, quality control, logistics, installation and performance."
+        eyebrow={c.hero.eyebrow}
+        heading={c.hero.heading}
+        lead={c.hero.lead}
         image="/assets/images/design-review.jpg"
-        alt="Integrated project delivery review"
-        caption="Illustrative coordination scene"
-        actions={
-          <Button to={`${routes.contact}#project-fit`}>Apply the framework to your project</Button>
-        }
+        alt={c.hero.alt}
+        caption={c.hero.caption}
+        actions={<Button to={`${routes.contact}#project-fit`}>{c.hero.cta}</Button>}
       />
 
       <Section>
         <Container>
-          <SectionIntro
-            eyebrow="The complete framework"
-            heading="A visible chain of responsibility from first decision to final handover."
-          />
+          <SectionIntro eyebrow={c.timeline.eyebrow} heading={c.timeline.heading} />
           <Timeline stages={frameworkStages} />
         </Container>
       </Section>
@@ -45,24 +39,15 @@ export default function Framework() {
         <Container>
           <SplitContent>
             <div>
-              <SectionIntro
-                eyebrow="Engagement models"
-                heading="LiveGreen can advise, supply, manage or deliver—according to the project structure."
-                light
-              >
-                <p>
-                  Our role may range from pure consulting to trading, modular supply, construction
-                  management or general contracting. Regulated and licensed responsibilities are performed
-                  only where legally permitted and through appropriately qualified local entities and
-                  partners.
-                </p>
+              <SectionIntro eyebrow={c.engagement.eyebrow} heading={c.engagement.heading} light>
+                <p>{c.engagement.body}</p>
               </SectionIntro>
               <ScopeGrid items={engagementModels} light />
             </div>
             <ContainedImage
               src="/assets/images/hero-delivery.jpg"
-              alt="Integrated site and module delivery"
-              caption="Illustrative integrated-delivery scene"
+              alt={c.engagement.alt}
+              caption={c.engagement.caption}
             />
           </SplitContent>
         </Container>

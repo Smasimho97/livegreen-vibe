@@ -8,25 +8,24 @@ import SectionIntro from '../../components/SectionIntro/SectionIntro';
 import ContainedImage from '../../components/ContainedImage/ContainedImage';
 import TagCloud from '../../components/TagCloud/TagCloud';
 import { routes } from '../../data/nav';
-import { buildingSystems, beyondStructureTags } from '../../data/content';
+import { useContent } from '../../i18n/useContent';
 import styles from './Technologies.module.css';
 
 export default function Technologies() {
+  const { technologiesCopy: c, buildingSystems, beyondStructureTags } = useContent();
+
   return (
     <>
-      <Meta
-        title="Building Technologies"
-        description="Steel volumetric, concrete volumetric, panelized and hybrid construction — and how the right system gets chosen."
-      />
+      <Meta title={c.meta.title} description={c.meta.description} />
 
       <Hero
-        eyebrow="Building systems & technologies"
-        heading="The right system is a project decision—not a sales preference."
-        lead="LiveGreen works with qualified manufacturing partners across steel volumetric, concrete volumetric, panelized and hybrid construction. Selection depends on code, building type, transport, site access, schedule, finish, local labor and lifecycle needs."
+        eyebrow={c.hero.eyebrow}
+        heading={c.hero.heading}
+        lead={c.hero.lead}
         image="/assets/images/panel-install.jpg"
-        alt="Panelized façade installation on a multi-storey building"
-        caption="Illustrative panel installation scene"
-        actions={<Button to={`${routes.contact}#project-fit`}>Compare options for your project</Button>}
+        alt={c.hero.alt}
+        caption={c.hero.caption}
+        actions={<Button to={`${routes.contact}#project-fit`}>{c.hero.cta}</Button>}
       />
 
       <Section>
@@ -39,14 +38,14 @@ export default function Technologies() {
                   <h2>{system.heading}</h2>
                   <p className={styles.body}>{system.body}</p>
 
-                  <h4 className={styles.label}>Strengths</h4>
+                  <h4 className={styles.label}>{c.strengthsLabel}</h4>
                   <ul className={styles.list}>
                     {system.strengths.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
 
-                  <h4 className={styles.label}>Project considerations</h4>
+                  <h4 className={styles.label}>{c.considerationsLabel}</h4>
                   <p className={styles.body}>{system.considerations}</p>
                 </div>
                 <ContainedImage {...system.media} />
@@ -58,10 +57,7 @@ export default function Technologies() {
 
       <Section tone="soft">
         <Container>
-          <SectionIntro
-            eyebrow="Beyond structure"
-            heading="A complete building solution can include far more than the primary frame."
-          />
+          <SectionIntro eyebrow={c.beyond.eyebrow} heading={c.beyond.heading} />
           <TagCloud tags={beyondStructureTags} />
         </Container>
       </Section>

@@ -12,50 +12,48 @@ import ContainedImage from '../../components/ContainedImage/ContainedImage';
 import MediaCard from '../../components/MediaCard/MediaCard';
 import CtaBand from '../../components/CtaBand/CtaBand';
 import { routes } from '../../data/nav';
-import {
-  manufacturerChallenges,
-  manufacturerSupport,
-  manufacturerReferences,
-} from '../../data/content';
+import { useContent } from '../../i18n/useContent';
 import styles from './Manufacturers.module.css';
 
 export default function Manufacturers() {
+  const {
+    manufacturersCopy: c,
+    manufacturerChallenges,
+    manufacturerSupport,
+    manufacturerReferences,
+  } = useContent();
+
   return (
     <>
-      <Meta
-        title="For Manufacturing Partners"
-        description="How LiveGreen helps qualified manufacturers become ready for serious overseas projects."
-      />
+      <Meta title={c.meta.title} description={c.meta.description} />
 
       <Hero
-        eyebrow="For manufacturing partners"
-        heading="Turn manufacturing strength into overseas project readiness."
-        lead="LiveGreen helps qualified Chinese and Asian manufacturers understand how North American developers buy, approve, document, inspect and deliver building projects."
+        eyebrow={c.hero.eyebrow}
+        heading={c.hero.heading}
+        lead={c.hero.lead}
         image="/assets/images/factory-steel.jpg"
-        alt="Steel modular manufacturing facility"
-        caption="Illustrative factory-management scene"
+        alt={c.hero.alt}
+        caption={c.hero.caption}
         actions={
           <>
-            <Button to={`${routes.contact}#partner-application`}>Apply to our partner network</Button>
-            <Button to={routes.quality} variant="secondary">Review quality expectations</Button>
+            <Button to={`${routes.contact}#partner-application`}>{c.hero.ctaPrimary}</Button>
+            <Button to={routes.quality} variant="secondary">
+              {c.hero.ctaSecondary}
+            </Button>
           </>
         }
       />
 
       <Section>
         <Container>
-          <SectionIntro
-            eyebrow="The market gap"
-            heading="A strong factory is not automatically an export-ready project partner."
-          >
-            <p>
-              Overseas clients evaluate far more than product price. They need evidence that the factory
-              can work within an unfamiliar development, legal, technical and commercial environment.
-            </p>
+          <SectionIntro eyebrow={c.gap.eyebrow} heading={c.gap.heading}>
+            <p>{c.gap.body}</p>
           </SectionIntro>
           <CardGrid>
             {manufacturerChallenges.map((item) => (
-              <FeatureCard key={item.title} title={item.title}>{item.body}</FeatureCard>
+              <FeatureCard key={item.title} title={item.title}>
+                {item.body}
+              </FeatureCard>
             ))}
           </CardGrid>
         </Container>
@@ -63,10 +61,7 @@ export default function Manufacturers() {
 
       <Section tone="soft">
         <Container>
-          <SectionIntro
-            eyebrow="How LiveGreen supports manufacturers"
-            heading="A market-development and delivery platform—not a one-time sales agent."
-          />
+          <SectionIntro eyebrow={c.support.eyebrow} heading={c.support.heading} />
           <ServiceColumns columns={manufacturerSupport} />
         </Container>
       </Section>
@@ -75,27 +70,14 @@ export default function Manufacturers() {
         <Container>
           <SplitContent>
             <div>
-              <SectionIntro
-                eyebrow="Why factories work with us"
-                heading="We know the Chinese manufacturing environment—and the North American development environment."
-                light
-              />
-              <p className={styles.darkBody}>
-                LiveGreen understands how Chinese materials, component suppliers, factory management,
-                quotation practices, payment expectations and relationship dynamics actually work. We also
-                understand why North American developers demand defined scope, licensed responsibility,
-                code evidence, insurance, scheduling discipline, change control, inspections and
-                contractual accountability.
-              </p>
-              <p className={styles.darkBody}>
-                Our role is to make cooperation workable for both ends—not simply to translate language or
-                introduce parties.
-              </p>
+              <SectionIntro eyebrow={c.why.eyebrow} heading={c.why.heading} light />
+              <p className={styles.darkBody}>{c.why.body1}</p>
+              <p className={styles.darkBody}>{c.why.body2}</p>
             </div>
             <ContainedImage
               src="/assets/images/port-logistics.jpg"
-              alt="International logistics coordination at a container port"
-              caption="Illustrative cross-border logistics scene"
+              alt={c.why.alt}
+              caption={c.why.caption}
             />
           </SplitContent>
         </Container>
@@ -103,10 +85,7 @@ export default function Manufacturers() {
 
       <Section>
         <Container>
-          <SectionIntro
-            eyebrow="Representative system and project references"
-            heading="Manufacturing partners may support many building types, but each requires honest capability matching."
-          />
+          <SectionIntro eyebrow={c.references.eyebrow} heading={c.references.heading} />
           <CardGrid min="19rem">
             {manufacturerReferences.map((item) => (
               <MediaCard key={item.title} {...item} />
@@ -116,10 +95,10 @@ export default function Manufacturers() {
       </Section>
 
       <CtaBand
-        eyebrow="Partner qualification"
-        heading="Show us the capability you can prove—and the markets you are ready to serve."
+        eyebrow={c.cta.eyebrow}
+        heading={c.cta.heading}
         to={`${routes.contact}#partner-application`}
-        label="Apply to the network"
+        label={c.cta.label}
       />
     </>
   );

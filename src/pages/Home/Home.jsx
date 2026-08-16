@@ -12,34 +12,28 @@ import MediaCard from '../../components/MediaCard/MediaCard';
 import ScopeGrid from '../../components/ScopeGrid/ScopeGrid';
 import CtaBand from '../../components/CtaBand/CtaBand';
 import { routes } from '../../data/nav';
-import {
-  whyLiveGreen,
-  frameworkPreview,
-  homeScope,
-  homeApplications,
-} from '../../data/content';
+import { useContent } from '../../i18n/useContent';
 import styles from './Home.module.css';
 
 export default function Home() {
+  const { homeCopy: c, whyLiveGreen, frameworkPreview, homeScope, homeApplications } = useContent();
+
   return (
     <>
-      <Meta
-        title="Global Building Solutions"
-        description="Cross-border construction integration for developers, builders, investors and manufacturing partners."
-      />
+      <Meta title={c.meta.title} description={c.meta.description} />
 
       <Hero
-        eyebrow="Cross-border construction integration"
-        heading="Global building solutions. Local project confidence."
-        lead="LiveGreen International helps developers, builders and investors turn international manufacturing capability into locally buildable projects—and helps qualified manufacturers become ready for serious overseas opportunities."
+        eyebrow={c.hero.eyebrow}
+        heading={c.hero.heading}
+        lead={c.hero.lead}
         image="/assets/images/hero-delivery.jpg"
-        alt="Integrated modular project delivery on an active construction site"
-        caption="Illustrative integrated-delivery scene"
+        alt={c.hero.alt}
+        caption={c.hero.caption}
         actions={
           <>
-            <Button to={`${routes.contact}#project-fit`}>Request a Project Fit Review</Button>
+            <Button to={`${routes.contact}#project-fit`}>{c.hero.ctaPrimary}</Button>
             <Button to={routes.manufacturers} variant="secondary">
-              Become a Manufacturing Partner
+              {c.hero.ctaSecondary}
             </Button>
           </>
         }
@@ -47,50 +41,34 @@ export default function Home() {
 
       <Section tone="dark">
         <Container narrow>
-          <Eyebrow light>A global housing opportunity</Eyebrow>
-          <h2>Mature industrial capability can help answer the worldwide need for affordable housing.</h2>
-          <p className={styles.statement}>
-            Over three decades of extraordinary urban growth, China developed advanced construction
-            technologies, mature material networks and disciplined large-scale supply-chain management.
-            Integrated responsibly with local design, codes, approvals, finance and site delivery, that
-            capability can serve communities with faster, more affordable and more resilient housing. We
-            see this as more than commerce: it is responsible stewardship and, God willing, a practical
-            contribution to safer homes for more families.
-          </p>
+          <Eyebrow light>{c.opportunity.eyebrow}</Eyebrow>
+          <h2>{c.opportunity.heading}</h2>
+          <p className={styles.statement}>{c.opportunity.body}</p>
         </Container>
       </Section>
 
       <Section>
         <Container>
-          <SectionIntro eyebrow="Who we serve" heading="One platform. Two sides of the market.">
-            <p>
-              We create value because we understand both the overseas developer’s risk and the
-              manufacturer’s production reality.
-            </p>
+          <SectionIntro eyebrow={c.who.eyebrow} heading={c.who.heading}>
+            <p>{c.who.intro}</p>
           </SectionIntro>
 
           <div className={styles.paths}>
             <article className={styles.pathCard}>
-              <Eyebrow>For developers, builders &amp; investors</Eyebrow>
-              <h3>Deliver faster without losing control.</h3>
-              <p>
-                Evaluate systems, qualify suppliers, coordinate local professionals, monitor production,
-                manage cross-border logistics and prepare the site team for successful installation.
-              </p>
+              <Eyebrow>{c.who.developer.eyebrow}</Eyebrow>
+              <h3>{c.who.developer.heading}</h3>
+              <p>{c.who.developer.body}</p>
               <Link to={routes.developers} className={styles.pathLink}>
-                See how we reduce project risk <span aria-hidden="true">→</span>
+                {c.who.developer.link} <span aria-hidden="true">→</span>
               </Link>
             </article>
 
             <article className={styles.pathCard}>
-              <Eyebrow>For manufacturers &amp; supply-chain partners</Eyebrow>
-              <h3>Enter overseas markets with stronger project readiness.</h3>
-              <p>
-                Understand North American development procedures, documentation, code expectations,
-                approvals, labor realities and client communication—before the project becomes expensive.
-              </p>
+              <Eyebrow>{c.who.manufacturer.eyebrow}</Eyebrow>
+              <h3>{c.who.manufacturer.heading}</h3>
+              <p>{c.who.manufacturer.body}</p>
               <Link to={routes.manufacturers} className={styles.pathLink}>
-                See how we build market readiness <span aria-hidden="true">→</span>
+                {c.who.manufacturer.link} <span aria-hidden="true">→</span>
               </Link>
             </article>
           </div>
@@ -99,10 +77,7 @@ export default function Home() {
 
       <Section tone="soft">
         <Container>
-          <SectionIntro
-            eyebrow="Why LiveGreen"
-            heading="We understand the project from both sides of the table."
-          />
+          <SectionIntro eyebrow={c.why.eyebrow} heading={c.why.heading} />
           <CardGrid>
             {whyLiveGreen.map((item) => (
               <FeatureCard key={item.title} title={item.title}>
@@ -117,14 +92,10 @@ export default function Home() {
         <Container>
           <div className={styles.frameworkPreview}>
             <div>
-              <SectionIntro eyebrow="LiveGreen 360™" heading="From project definition to handover.">
-                <p>
-                  Our signature delivery framework organizes the complete cross-border journey. LiveGreen
-                  may lead directly, coordinate qualified specialists, or serve purely as the client’s
-                  independent international project consultant.
-                </p>
+              <SectionIntro eyebrow={c.framework.eyebrow} heading={c.framework.heading}>
+                <p>{c.framework.body}</p>
               </SectionIntro>
-              <Button to={routes.framework}>Explore the full framework</Button>
+              <Button to={routes.framework}>{c.framework.cta}</Button>
             </div>
 
             <ol className={styles.frameworkList}>
@@ -141,14 +112,8 @@ export default function Home() {
 
       <Section tone="dark">
         <Container>
-          <SectionIntro
-            eyebrow="Flexible by design"
-            heading="Choose the role and scope that your project actually needs."
-            light
-          >
-            <p className={styles.darkBody}>
-              LiveGreen is not tied to one product, one factory or one delivery model.
-            </p>
+          <SectionIntro eyebrow={c.flexible.eyebrow} heading={c.flexible.heading} light>
+            <p className={styles.darkBody}>{c.flexible.body}</p>
           </SectionIntro>
           <ScopeGrid items={homeScope} light />
         </Container>
@@ -156,28 +121,22 @@ export default function Home() {
 
       <Section>
         <Container>
-          <SectionIntro
-            eyebrow="Representative applications"
-            heading="Solutions organized around what customers need to build—not around what a factory wants to sell."
-          />
+          <SectionIntro eyebrow={c.apps.eyebrow} heading={c.apps.heading} />
           <CardGrid min="19rem">
             {homeApplications.map((item) => (
               <MediaCard key={item.title} {...item} />
             ))}
           </CardGrid>
-          <p className={styles.galleryNote}>
-            Representative building and delivery references are shown to illustrate project types and
-            methods; they are not presented as a portfolio of completed LiveGreen projects.
-          </p>
+          <p className={styles.galleryNote}>{c.apps.note}</p>
         </Container>
       </Section>
 
       <CtaBand
-        eyebrow="Start with the project—not the product"
-        heading="Tell us what must succeed."
-        body="Location, project type, schedule, approvals status, unit count, local team and your greatest risk. We will organize the first conversation around those realities."
+        eyebrow={c.cta.eyebrow}
+        heading={c.cta.heading}
+        body={c.cta.body}
         to={`${routes.contact}#project-fit`}
-        label="Request a Project Fit Review"
+        label={c.cta.label}
       />
     </>
   );

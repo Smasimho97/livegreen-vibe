@@ -12,43 +12,41 @@ import TagCloud from '../../components/TagCloud/TagCloud';
 import ContainedImage from '../../components/ContainedImage/ContainedImage';
 import FinePrint from '../../components/FinePrint/FinePrint';
 import { routes } from '../../data/nav';
-import { qualityApproach, complianceTags, riskStatuses } from '../../data/content';
+import { useContent } from '../../i18n/useContent';
 import styles from './Quality.module.css';
 
 export default function Quality() {
+  const { qualityCopy: c, qualityApproach, complianceTags, riskStatuses } = useContent();
+
   return (
     <>
-      <Meta
-        title="Quality & Compliance"
-        description="Quality assurance as a controlled process connecting approved design, materials, production, third-party evidence, shipping release and handover."
-      />
+      <Meta title={c.meta.title} description={c.meta.description} />
 
       <Hero
-        eyebrow="Quality & compliance"
-        heading="Quality must be designed, documented and monitored."
-        lead="International quality assurance is not a final inspection. It is a controlled process connecting approved design, materials, factory production, third-party evidence, shipping release, site receipt and final handover."
+        eyebrow={c.hero.eyebrow}
+        heading={c.hero.heading}
+        lead={c.hero.lead}
         image="/assets/images/panel-install.jpg"
-        alt="Quality-controlled façade panel installation"
-        caption="Illustrative installation and quality-control scene"
-        actions={<Button to={`${routes.contact}#project-fit`}>Discuss your quality plan</Button>}
+        alt={c.hero.alt}
+        caption={c.hero.caption}
+        actions={<Button to={`${routes.contact}#project-fit`}>{c.hero.cta}</Button>}
       />
 
       <Section>
         <Container>
-          <SectionIntro
-            eyebrow="LiveGreen quality approach"
-            heading="Make quality visible before problems reach the site."
-          />
+          <SectionIntro eyebrow={c.approach.eyebrow} heading={c.approach.heading} />
           <Figure
             src="/assets/images/factory-steel.jpg"
-            alt="Factory production monitoring and quality visibility"
-            caption="Illustrative factory production monitoring and quality-control visibility"
+            alt={c.approach.bannerAlt}
+            caption={c.approach.bannerCaption}
             ratio="16 / 7"
             className={styles.banner}
           />
           <CardGrid>
             {qualityApproach.map((item) => (
-              <FeatureCard key={item.title} title={item.title}>{item.body}</FeatureCard>
+              <FeatureCard key={item.title} title={item.title}>
+                {item.body}
+              </FeatureCard>
             ))}
           </CardGrid>
         </Container>
@@ -58,26 +56,16 @@ export default function Quality() {
         <Container>
           <SplitContent>
             <div>
-              <SectionIntro
-                eyebrow="Compliance is project-specific"
-                heading="No single certificate makes a building acceptable everywhere."
-              >
-                <p>
-                  Requirements vary by jurisdiction, building type, occupancy, height, climate, site and
-                  delivery model. LiveGreen coordinates evidence and responsibilities with qualified local
-                  and third-party professionals.
-                </p>
+              <SectionIntro eyebrow={c.compliance.eyebrow} heading={c.compliance.heading}>
+                <p>{c.compliance.body}</p>
               </SectionIntro>
               <TagCloud tags={complianceTags} />
-              <FinePrint>
-                LiveGreen does not claim to issue governmental approvals or professional certifications.
-                We coordinate the appropriate qualified organizations and project team members.
-              </FinePrint>
+              <FinePrint>{c.compliance.fine}</FinePrint>
             </div>
             <ContainedImage
               src="/assets/photos/04-blue-lowrise.jpg"
-              alt="Low-rise modular housing reference"
-              caption="Representative completed-building reference"
+              alt={c.compliance.alt}
+              caption={c.compliance.caption}
             />
           </SplitContent>
         </Container>
@@ -85,11 +73,7 @@ export default function Quality() {
 
       <Section tone="dark">
         <Container>
-          <SectionIntro
-            eyebrow="Risk visibility"
-            heading="The client should never discover a factory problem only after delivery."
-            light
-          />
+          <SectionIntro eyebrow={c.risk.eyebrow} heading={c.risk.heading} light />
           <dl className={styles.dashboard}>
             {riskStatuses.map((status) => (
               <div key={status.level} className={`${styles.status} ${styles[status.tone]}`}>
@@ -98,10 +82,7 @@ export default function Quality() {
               </div>
             ))}
           </dl>
-          <p className={styles.note}>
-            LiveGreen reporting is designed to make schedule, quality, documentation and interface risks
-            understandable to non-factory stakeholders.
-          </p>
+          <p className={styles.note}>{c.risk.note}</p>
         </Container>
       </Section>
     </>

@@ -4,23 +4,25 @@ import Container from '../../components/Container/Container';
 import Eyebrow from '../../components/Eyebrow/Eyebrow';
 import Button from '../../components/Button/Button';
 import { routes } from '../../data/nav';
+import { useContent } from '../../i18n/useContent';
 import styles from './NotFound.module.css';
 
 export default function NotFound() {
+  const { notFoundCopy: c } = useContent();
+
   return (
     <>
-      <Meta title="Page not found" />
+      <Meta title={c.metaTitle} />
       <Section>
         <Container narrow>
-          <Eyebrow>Error 404</Eyebrow>
-          <h1>That page isn’t here.</h1>
-          <p className={styles.lead}>
-            The link may be out of date. Start from the home page, or open the site map to find what you
-            were looking for.
-          </p>
+          <Eyebrow>{c.eyebrow}</Eyebrow>
+          <h1>{c.heading}</h1>
+          <p className={styles.lead}>{c.lead}</p>
           <div className={styles.actions}>
-            <Button to={routes.home}>Go to the home page</Button>
-            <Button to={routes.sitemap} variant="secondary">Open the site map</Button>
+            <Button to={routes.home}>{c.home}</Button>
+            <Button to={routes.sitemap} variant="secondary">
+              {c.sitemap}
+            </Button>
           </div>
         </Container>
       </Section>

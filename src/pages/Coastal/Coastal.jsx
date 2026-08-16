@@ -9,36 +9,34 @@ import FeatureCard from '../../components/FeatureCard/FeatureCard';
 import SplitContent from '../../components/SplitContent/SplitContent';
 import ContainedImage from '../../components/ContainedImage/ContainedImage';
 import { routes } from '../../data/nav';
-import { coastalQuestions } from '../../data/content';
+import { useContent } from '../../i18n/useContent';
 import styles from './Coastal.module.css';
 
 export default function Coastal() {
+  const { coastalCopy: c, coastalQuestions } = useContent();
+
   return (
     <>
-      <Meta
-        title="Coastal & Resilient Housing"
-        description="Coordinated wind, moisture, corrosion, energy, transport, approvals and recovery planning for coastal and island projects."
-      />
+      <Meta title={c.meta.title} description={c.meta.description} />
 
       <Hero
-        eyebrow="Coastal & resilient housing"
-        heading="Built for exposure, urgency and difficult logistics."
-        lead="Florida, Puerto Rico, island and coastal projects require more than rapid manufacturing. They require coordinated wind, moisture, corrosion, energy, transport, local approvals and recovery planning."
+        eyebrow={c.hero.eyebrow}
+        heading={c.hero.heading}
+        lead={c.hero.lead}
         image="/assets/photos/13-gray-balcony.jpg"
-        alt="Contemporary coastal-capable multifamily building"
-        caption="Representative building reference"
-        actions={<Button to={`${routes.contact}#project-fit`}>Discuss a coastal project</Button>}
+        alt={c.hero.alt}
+        caption={c.hero.caption}
+        actions={<Button to={`${routes.contact}#project-fit`}>{c.hero.cta}</Button>}
       />
 
       <Section>
         <Container>
-          <SectionIntro
-            eyebrow="Project questions that must be answered early"
-            heading="Resilience must be integrated into the delivery strategy."
-          />
+          <SectionIntro eyebrow={c.questions.eyebrow} heading={c.questions.heading} />
           <CardGrid>
             {coastalQuestions.map((item) => (
-              <FeatureCard key={item.title} title={item.title}>{item.body}</FeatureCard>
+              <FeatureCard key={item.title} title={item.title}>
+                {item.body}
+              </FeatureCard>
             ))}
           </CardGrid>
         </Container>
@@ -48,24 +46,16 @@ export default function Coastal() {
         <Container>
           <SplitContent>
             <div>
-              <SectionIntro
-                eyebrow="Rapid delivery without shortcuts"
-                heading="Speed comes from preparation, repetition and parallel work—not from ignoring local requirements."
-                light
-              />
-              <p className={styles.darkBody}>
-                LiveGreen can help define repeatable housing types, qualify manufacturing capacity,
-                coordinate professional review, organize documentation, monitor production, sequence
-                shipping and prepare local installation teams.
-              </p>
+              <SectionIntro eyebrow={c.rapid.eyebrow} heading={c.rapid.heading} light />
+              <p className={styles.darkBody}>{c.rapid.body}</p>
               <Button to={`${routes.contact}#project-fit`} variant="light">
-                Request a resilience review
+                {c.rapid.cta}
               </Button>
             </div>
             <ContainedImage
               src="/assets/photos/06-adu-crane-lift.jpg"
-              alt="Rapid modular unit delivery by crane"
-              caption="Representative rapid-delivery method"
+              alt={c.rapid.alt}
+              caption={c.rapid.caption}
             />
           </SplitContent>
         </Container>

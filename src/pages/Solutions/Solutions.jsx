@@ -8,28 +8,29 @@ import SectionIntro from '../../components/SectionIntro/SectionIntro';
 import MediaCard from '../../components/MediaCard/MediaCard';
 import ScopeGrid from '../../components/ScopeGrid/ScopeGrid';
 import { routes } from '../../data/nav';
-import { solutionBlocks, scopeLadder } from '../../data/content';
+import { useContent } from '../../i18n/useContent';
 import styles from './Solutions.module.css';
 
 export default function Solutions() {
+  const { solutionsCopy: c, solutionBlocks, scopeLadder } = useContent();
+
   return (
     <>
-      <Meta
-        title="Solutions"
-        description="Delivery paths organized around what the project needs to be — users, site, approvals, schedule and operating requirements."
-      />
+      <Meta title={c.meta.title} description={c.meta.description} />
 
       <Hero
-        eyebrow="Solutions organized around customer needs"
-        heading="What are you trying to build?"
-        lead="LiveGreen begins with the project’s users, site, approvals, schedule and operating requirements. Only then do we select the construction system and delivery scope."
+        eyebrow={c.hero.eyebrow}
+        heading={c.hero.heading}
+        lead={c.hero.lead}
         image="/assets/photos/16-townhome-community.jpg"
-        alt="Modern townhome community"
-        caption="Representative residential application"
+        alt={c.hero.alt}
+        caption={c.hero.caption}
         actions={
           <>
-            <Button to={`${routes.contact}#project-fit`}>Find the right delivery path</Button>
-            <Button to={routes.technologies} variant="secondary">Compare technologies</Button>
+            <Button to={`${routes.contact}#project-fit`}>{c.hero.ctaPrimary}</Button>
+            <Button to={routes.technologies} variant="secondary">
+              {c.hero.ctaSecondary}
+            </Button>
           </>
         }
       />
@@ -61,11 +62,7 @@ export default function Solutions() {
 
       <Section tone="dark">
         <Container>
-          <SectionIntro
-            eyebrow="Scope flexibility"
-            heading="LiveGreen can support one interface or organize the whole journey."
-            light
-          />
+          <SectionIntro eyebrow={c.scope.eyebrow} heading={c.scope.heading} light />
           <ScopeGrid items={scopeLadder} light />
         </Container>
       </Section>

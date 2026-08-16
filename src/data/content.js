@@ -862,3 +862,456 @@ export const partnerChecklist = [
   'Engineering and documentation capability',
   'Reference projects and target markets',
 ];
+
+/* ------------------------------------------------------------------ *
+ * Page-level copy.
+ *
+ * Mirrors the *Copy blocks in content.zh.js key-for-key. Pages read
+ * these through useContent() so the same JSX renders either language.
+ * When you add a key here, add it to content.zh.js too.
+ * ------------------------------------------------------------------ */
+
+export const homeCopy = {
+  meta: {
+    title: 'Global Building Solutions',
+    description:
+      'Cross-border construction integration for developers, builders, investors and manufacturing partners.',
+  },
+  hero: {
+    eyebrow: 'Cross-border construction integration',
+    heading: 'Global building solutions. Local project confidence.',
+    lead: 'LiveGreen International helps developers, builders and investors turn international manufacturing capability into locally buildable projects—and helps qualified manufacturers become ready for serious overseas opportunities.',
+    alt: 'Integrated modular project delivery on an active construction site',
+    caption: 'Illustrative integrated-delivery scene',
+    ctaPrimary: 'Request a Project Fit Review',
+    ctaSecondary: 'Become a Manufacturing Partner',
+  },
+  opportunity: {
+    eyebrow: 'A global housing opportunity',
+    heading: 'Mature industrial capability can help answer the worldwide need for affordable housing.',
+    body: 'Over three decades of extraordinary urban growth, China developed advanced construction technologies, mature material networks and disciplined large-scale supply-chain management. Integrated responsibly with local design, codes, approvals, finance and site delivery, that capability can serve communities with faster, more affordable and more resilient housing. We see this as more than commerce: it is responsible stewardship and, God willing, a practical contribution to safer homes for more families.',
+  },
+  who: {
+    eyebrow: 'Who we serve',
+    heading: 'One platform. Two sides of the market.',
+    intro:
+      'We create value because we understand both the overseas developer’s risk and the manufacturer’s production reality.',
+    developer: {
+      eyebrow: 'For developers, builders & investors',
+      heading: 'Deliver faster without losing control.',
+      body: 'Evaluate systems, qualify suppliers, coordinate local professionals, monitor production, manage cross-border logistics and prepare the site team for successful installation.',
+      link: 'See how we reduce project risk',
+    },
+    manufacturer: {
+      eyebrow: 'For manufacturers & supply-chain partners',
+      heading: 'Enter overseas markets with stronger project readiness.',
+      body: 'Understand North American development procedures, documentation, code expectations, approvals, labor realities and client communication—before the project becomes expensive.',
+      link: 'See how we build market readiness',
+    },
+  },
+  why: {
+    eyebrow: 'Why LiveGreen',
+    heading: 'We understand the project from both sides of the table.',
+  },
+  framework: {
+    eyebrow: 'LiveGreen 360™',
+    heading: 'From project definition to handover.',
+    body: 'Our signature delivery framework organizes the complete cross-border journey. LiveGreen may lead directly, coordinate qualified specialists, or serve purely as the client’s independent international project consultant.',
+    cta: 'Explore the full framework',
+  },
+  flexible: {
+    eyebrow: 'Flexible by design',
+    heading: 'Choose the role and scope that your project actually needs.',
+    body: 'LiveGreen is not tied to one product, one factory or one delivery model.',
+  },
+  apps: {
+    eyebrow: 'Representative applications',
+    heading:
+      'Solutions organized around what customers need to build—not around what a factory wants to sell.',
+    note: 'Representative building and delivery references are shown to illustrate project types and methods; they are not presented as a portfolio of completed LiveGreen projects.',
+  },
+  cta: {
+    eyebrow: 'Start with the project—not the product',
+    heading: 'Tell us what must succeed.',
+    body: 'Location, project type, schedule, approvals status, unit count, local team and your greatest risk. We will organize the first conversation around those realities.',
+    label: 'Request a Project Fit Review',
+  },
+};
+
+export const developersCopy = {
+  meta: {
+    title: 'For Developers & Builders',
+    description:
+      'A disciplined way for project owners to access global manufacturing capability while protecting local approvals, quality, schedule and site execution.',
+  },
+  hero: {
+    eyebrow: 'For developers, builders & investors',
+    heading: 'Build faster—without losing control.',
+    lead: 'LiveGreen gives project owners a disciplined way to access global manufacturing capability while protecting local approvals, quality, schedule and site execution.',
+    alt: 'Developer and project team reviewing building plans',
+    caption: 'Illustrative project advisory scene',
+    ctaPrimary: 'Discuss your project',
+    ctaSecondary: 'See LiveGreen 360™',
+  },
+  buying: {
+    eyebrow: 'What you are really buying',
+    heading: 'Not modules. Project certainty.',
+    body: 'A low factory price has little value if the system cannot be approved, documented, shipped, installed or accepted locally.',
+  },
+  help: {
+    eyebrow: 'Where we can help',
+    heading: 'Choose a focused assignment or an integrated role.',
+  },
+  realities: {
+    eyebrow: 'North American realities',
+    heading: 'International manufacturing must be integrated with local project requirements.',
+    body: 'LiveGreen brings practical awareness of the issues overseas suppliers frequently underestimate.',
+    fine: 'LiveGreen coordinates these requirements with qualified local professionals and does not replace licensed legal, architectural, engineering or certification services.',
+  },
+  controls: {
+    eyebrow: 'Development controls beyond the factory',
+    heading:
+      'A successful project must also satisfy finance, labor, inspection and warranty requirements.',
+    body: 'LiveGreen helps coordinate these workstreams with the owner, lender, quantity surveyor, local professionals, contractors, authorities and warranty administrators.',
+    fine: 'Financing, legal, code, warranty and regulated professional matters remain subject to jurisdiction-specific advice and qualified local parties.',
+  },
+  contexts: {
+    eyebrow: 'Representative project contexts',
+    heading: 'Different project types demand different delivery strategies.',
+  },
+  cta: {
+    eyebrow: 'Project fit review',
+    heading: 'Let us identify the interfaces before they become claims, delays or rework.',
+    label: 'Start the review',
+  },
+};
+
+export const manufacturersCopy = {
+  meta: {
+    title: 'For Manufacturing Partners',
+    description:
+      'How LiveGreen helps qualified manufacturers become ready for serious overseas projects.',
+  },
+  hero: {
+    eyebrow: 'For manufacturing partners',
+    heading: 'Turn manufacturing strength into overseas project readiness.',
+    lead: 'LiveGreen helps qualified Chinese and Asian manufacturers understand how North American developers buy, approve, document, inspect and deliver building projects.',
+    alt: 'Steel modular manufacturing facility',
+    caption: 'Illustrative factory-management scene',
+    ctaPrimary: 'Apply to our partner network',
+    ctaSecondary: 'Review quality expectations',
+  },
+  gap: {
+    eyebrow: 'The market gap',
+    heading: 'A strong factory is not automatically an export-ready project partner.',
+    body: 'Overseas clients evaluate far more than product price. They need evidence that the factory can work within an unfamiliar development, legal, technical and commercial environment.',
+  },
+  support: {
+    eyebrow: 'How LiveGreen supports manufacturers',
+    heading: 'A market-development and delivery platform—not a one-time sales agent.',
+  },
+  why: {
+    eyebrow: 'Why factories work with us',
+    heading:
+      'We know the Chinese manufacturing environment—and the North American development environment.',
+    body1:
+      'LiveGreen understands how Chinese materials, component suppliers, factory management, quotation practices, payment expectations and relationship dynamics actually work. We also understand why North American developers demand defined scope, licensed responsibility, code evidence, insurance, scheduling discipline, change control, inspections and contractual accountability.',
+    body2:
+      'Our role is to make cooperation workable for both ends—not simply to translate language or introduce parties.',
+    alt: 'International logistics coordination at a container port',
+    caption: 'Illustrative cross-border logistics scene',
+  },
+  references: {
+    eyebrow: 'Representative system and project references',
+    heading:
+      'Manufacturing partners may support many building types, but each requires honest capability matching.',
+  },
+  cta: {
+    eyebrow: 'Partner qualification',
+    heading: 'Show us the capability you can prove—and the markets you are ready to serve.',
+    label: 'Apply to the network',
+  },
+};
+
+export const solutionsCopy = {
+  meta: {
+    title: 'Solutions',
+    description:
+      'Delivery paths organized around what the project needs to be — users, site, approvals, schedule and operating requirements.',
+  },
+  hero: {
+    eyebrow: 'Solutions organized around customer needs',
+    heading: 'What are you trying to build?',
+    lead: 'LiveGreen begins with the project’s users, site, approvals, schedule and operating requirements. Only then do we select the construction system and delivery scope.',
+    alt: 'Modern townhome community',
+    caption: 'Representative residential application',
+    ctaPrimary: 'Find the right delivery path',
+    ctaSecondary: 'Compare technologies',
+  },
+  scope: {
+    eyebrow: 'Scope flexibility',
+    heading: 'LiveGreen can support one interface or organize the whole journey.',
+  },
+};
+
+export const frameworkCopy = {
+  meta: {
+    title: 'LiveGreen 360™',
+    description:
+      'A governance framework connecting project definition, local professional requirements, manufacturing, quality control, logistics, installation and performance.',
+  },
+  hero: {
+    eyebrow: 'LiveGreen 360™ project delivery framework',
+    heading: 'From vision to occupancy—delivering confidence across borders.',
+    lead: 'LiveGreen 360™ is a practical governance framework that connects project definition, local professional requirements, manufacturing reality, quality control, logistics, installation and performance.',
+    alt: 'Integrated project delivery review',
+    caption: 'Illustrative coordination scene',
+    cta: 'Apply the framework to your project',
+  },
+  timeline: {
+    eyebrow: 'The complete framework',
+    heading: 'A visible chain of responsibility from first decision to final handover.',
+  },
+  engagement: {
+    eyebrow: 'Engagement models',
+    heading: 'LiveGreen can advise, supply, manage or deliver—according to the project structure.',
+    body: 'Our role may range from pure consulting to trading, modular supply, construction management or general contracting. Regulated and licensed responsibilities are performed only where legally permitted and through appropriately qualified local entities and partners.',
+    alt: 'Integrated site and module delivery',
+    caption: 'Illustrative integrated-delivery scene',
+  },
+};
+
+export const qualityCopy = {
+  meta: {
+    title: 'Quality & Compliance',
+    description:
+      'Quality assurance as a controlled process connecting approved design, materials, production, third-party evidence, shipping release and handover.',
+  },
+  hero: {
+    eyebrow: 'Quality & compliance',
+    heading: 'Quality must be designed, documented and monitored.',
+    lead: 'International quality assurance is not a final inspection. It is a controlled process connecting approved design, materials, factory production, third-party evidence, shipping release, site receipt and final handover.',
+    alt: 'Quality-controlled façade panel installation',
+    caption: 'Illustrative installation and quality-control scene',
+    cta: 'Discuss your quality plan',
+  },
+  approach: {
+    eyebrow: 'LiveGreen quality approach',
+    heading: 'Make quality visible before problems reach the site.',
+    bannerAlt: 'Factory production monitoring and quality visibility',
+    bannerCaption: 'Illustrative factory production monitoring and quality-control visibility',
+  },
+  compliance: {
+    eyebrow: 'Compliance is project-specific',
+    heading: 'No single certificate makes a building acceptable everywhere.',
+    body: 'Requirements vary by jurisdiction, building type, occupancy, height, climate, site and delivery model. LiveGreen coordinates evidence and responsibilities with qualified local and third-party professionals.',
+    fine: 'LiveGreen does not claim to issue governmental approvals or professional certifications. We coordinate the appropriate qualified organizations and project team members.',
+    alt: 'Low-rise modular housing reference',
+    caption: 'Representative completed-building reference',
+  },
+  risk: {
+    eyebrow: 'Risk visibility',
+    heading: 'The client should never discover a factory problem only after delivery.',
+    note: 'LiveGreen reporting is designed to make schedule, quality, documentation and interface risks understandable to non-factory stakeholders.',
+  },
+};
+
+export const sustainabilityCopy = {
+  meta: {
+    title: 'Sustainability & Smart Buildings',
+    description:
+      'Resource-efficient envelopes, renewable energy, off-grid systems, intelligent controls and ecological performance monitoring.',
+  },
+  hero: {
+    eyebrow: 'Sustainability, resilience & building intelligence',
+    heading: 'Performance that continues after handover.',
+    lead: 'LiveGreen can integrate resource-efficient envelopes, renewable energy, off-grid systems, intelligent controls and ecological performance monitoring according to project goals and local conditions.',
+    alt: 'Sustainable building with solar panels and monitoring equipment',
+    caption: 'Illustrative sustainability and monitoring scene',
+    cta: 'Define your performance goals',
+  },
+  principles: {
+    eyebrow: 'Sustainable construction principles',
+    heading: 'Sustainability is not a decorative label. It is a measurable project strategy.',
+  },
+  intelligent: {
+    eyebrow: 'Intelligent building options',
+    heading: 'Add the level of intelligence that creates real operating value.',
+    alt: 'Sustainable low-rise community with integrated landscape',
+    caption: 'Illustrative sustainable community and landscape integration',
+  },
+  offGrid: {
+    eyebrow: 'Off-grid and resilient applications',
+    heading: 'Designed for places where infrastructure cannot be assumed.',
+    body: 'Remote communities, islands, resorts, disaster recovery and severe-climate projects may require a coordinated balance of energy, water, waste, communications, maintenance and emergency operation.',
+  },
+};
+
+export const technologiesCopy = {
+  meta: {
+    title: 'Building Technologies',
+    description:
+      'Steel volumetric, concrete volumetric, panelized and hybrid construction — and how the right system gets chosen.',
+  },
+  hero: {
+    eyebrow: 'Building systems & technologies',
+    heading: 'The right system is a project decision—not a sales preference.',
+    lead: 'LiveGreen works with qualified manufacturing partners across steel volumetric, concrete volumetric, panelized and hybrid construction. Selection depends on code, building type, transport, site access, schedule, finish, local labor and lifecycle needs.',
+    alt: 'Panelized façade installation on a multi-storey building',
+    caption: 'Illustrative panel installation scene',
+    cta: 'Compare options for your project',
+  },
+  strengthsLabel: 'Strengths',
+  considerationsLabel: 'Project considerations',
+  beyond: {
+    eyebrow: 'Beyond structure',
+    heading: 'A complete building solution can include far more than the primary frame.',
+  },
+};
+
+export const coastalCopy = {
+  meta: {
+    title: 'Coastal & Resilient Housing',
+    description:
+      'Coordinated wind, moisture, corrosion, energy, transport, approvals and recovery planning for coastal and island projects.',
+  },
+  hero: {
+    eyebrow: 'Coastal & resilient housing',
+    heading: 'Built for exposure, urgency and difficult logistics.',
+    lead: 'Florida, Puerto Rico, island and coastal projects require more than rapid manufacturing. They require coordinated wind, moisture, corrosion, energy, transport, local approvals and recovery planning.',
+    alt: 'Contemporary coastal-capable multifamily building',
+    caption: 'Representative building reference',
+    cta: 'Discuss a coastal project',
+  },
+  questions: {
+    eyebrow: 'Project questions that must be answered early',
+    heading: 'Resilience must be integrated into the delivery strategy.',
+  },
+  rapid: {
+    eyebrow: 'Rapid delivery without shortcuts',
+    heading:
+      'Speed comes from preparation, repetition and parallel work—not from ignoring local requirements.',
+    body: 'LiveGreen can help define repeatable housing types, qualify manufacturing capacity, coordinate professional review, organize documentation, monitor production, sequence shipping and prepare local installation teams.',
+    cta: 'Request a resilience review',
+    alt: 'Rapid modular unit delivery by crane',
+    caption: 'Representative rapid-delivery method',
+  },
+};
+
+export const aboutCopy = {
+  meta: {
+    title: 'About LiveGreen International',
+    description:
+      'International supply-chain management, development experience in China and North America, and accountable building delivery.',
+  },
+  hero: {
+    eyebrow: 'About LiveGreen International',
+    heading: 'Built from both manufacturing reality and development responsibility.',
+    lead: 'LiveGreen International brings together international supply-chain management, development experience in China and North America, and a commitment to more efficient, resilient and accountable building delivery.',
+    alt: 'International modular supply chain operations',
+    caption: 'Illustrative international logistics scene',
+    cta: 'Work with LiveGreen',
+  },
+  role: {
+    eyebrow: 'Our role',
+    heading: 'Reduce project risk without forcing one product or one factory.',
+    quote:
+      'We approach industrialized construction from both sides of the table: the manufacturer’s production reality and the developer’s project risk.',
+    body: 'That perspective shapes every engagement. We can serve as a pure consultant protecting the client’s international cooperation, coordinate a defined workstream, or organize a broader delivery framework through qualified partners.',
+  },
+  principles: {
+    eyebrow: 'Our operating principles',
+    heading: 'What clients and partners should expect from LiveGreen.',
+  },
+  presence: {
+    eyebrow: 'Global presence',
+    heading: 'A distributed perspective for cross-border projects.',
+  },
+};
+
+export const contactCopy = {
+  meta: {
+    title: 'Start a Project',
+    description:
+      'Separate inquiry paths for project owners and for qualified manufacturing partners.',
+  },
+  intro: {
+    eyebrow: 'Start a conversation',
+    heading: 'Choose the conversation that fits your role.',
+    lead: 'LiveGreen works with project owners and with qualified manufacturers. The questions are different, so the inquiry paths are separate.',
+  },
+  project: {
+    eyebrow: 'For developers, builders & investors',
+    heading: 'Request a Project Fit Review',
+    body: 'Give us enough information to understand the project’s real constraints. The form opens a prepared email to our team.',
+    submitLabel: 'Prepare Project Email',
+    subject: 'Project Fit Review request',
+  },
+  partner: {
+    eyebrow: 'For manufacturers & supply-chain partners',
+    heading: 'Apply to the LiveGreen Partner Network',
+    body: 'We are interested in verifiable capability, relevant project experience, quality discipline and willingness to adapt to overseas project requirements.',
+    submitLabel: 'Prepare Partner Email',
+    subject: 'Partner Network application',
+  },
+  direct: {
+    eyebrow: 'Direct contact',
+    emailCta: 'Email LiveGreen',
+  },
+};
+
+export const siteMapCopy = {
+  metaTitle: 'Site Map',
+  metaDescription: 'Every page on livegreeninternational.com.',
+  eyebrow: 'Site map',
+  links: [
+    { to: 'home', label: 'Home' },
+    { to: 'developers', label: 'Developers' },
+    { to: 'manufacturers', label: 'Manufacturers' },
+    { to: 'solutions', label: 'Solutions' },
+    { to: 'framework', label: 'How We Work' },
+    { to: 'quality', label: 'Quality' },
+    { to: 'sustainability', label: 'Sustainability' },
+    { to: 'about', label: 'About' },
+    { to: 'technologies', label: 'Building Technologies' },
+    { to: 'coastal', label: 'Coastal & Resilient Housing' },
+    { to: 'contact', label: 'Start a Project' },
+  ],
+};
+
+export const notFoundCopy = {
+  metaTitle: 'Page not found',
+  eyebrow: 'Error 404',
+  heading: 'That page isn’t here.',
+  lead: 'The link may be out of date. Start from the home page, or open the site map to find what you were looking for.',
+  home: 'Go to the home page',
+  sitemap: 'Open the site map',
+};
+
+export const footerColumns = [
+  {
+    heading: 'Work with us',
+    links: [
+      { to: 'developers', label: 'For developers & builders' },
+      { to: 'manufacturers', label: 'For manufacturing partners' },
+      { to: 'contact', label: 'Request a project fit review' },
+    ],
+  },
+  {
+    heading: 'Capabilities',
+    links: [
+      { to: 'framework', label: 'LiveGreen 360™' },
+      { to: 'quality', label: 'Quality & compliance' },
+      { to: 'technologies', label: 'Building technologies' },
+      { to: 'sustainability', label: 'Sustainability & intelligence' },
+    ],
+  },
+];
+
+export const footerCopy = {
+  tagline: 'Global building solutions. Local project confidence.',
+  contactHeading: 'Contact',
+  siteMap: 'Site map',
+  bottomNote:
+    'Project-specific professional services are coordinated through qualified local partners.',
+};
