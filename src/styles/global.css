@@ -15,7 +15,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--stone);
   color: var(--steel);
   font-family: var(--font-body);
   font-size: var(--text-base);
