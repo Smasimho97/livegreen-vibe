@@ -4,10 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node web/dev.mjs",
+    "build": "npm test && node web/build.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "node web/dev.mjs --dist",
+    "dev:legacy": "vite",
+    "build:legacy": "vite build",
+    "preview:legacy": "vite preview",
+    "test": "node --check public/livegreen.js && node web/check.mjs && node web/check-vercel.mjs && node web/check-integration.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",
@@ -27,5 +31,8 @@
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
     "vite": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
